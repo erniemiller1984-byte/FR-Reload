@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>FR Auto Refresh</title>
+  <style>
+    body {
+      font-family: Segoe UI, Arial, sans-serif;
+      width: 260px;
+      margin: 0;
+      padding: 12px;
+      color: #222;
+    }
+    h1 {
+      font-size: 15px;
+      margin: 0 0 8px;
+    }
+    p {
+      margin: 0 0 10px;
+      font-size: 12px;
+      color: #444;
+    }
+    label {
+      display: block;
+      font-size: 12px;
+      margin-bottom: 4px;
+    }
+    input[type="number"] {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 6px;
+      margin-bottom: 8px;
+    }
+    .presets {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .presets button, .actions button {
+      cursor: pointer;
+    }
+    .presets button {
+      flex: 1;
+      padding: 4px 0;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .actions button {
+      flex: 1;
+      padding: 8px 0;
+      border: 0;
+      color: #fff;
+    }
+    #enable {
+      background: #1b5e20;
+    }
+    #disable {
+      background: #8b0000;
+    }
+    #status {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h1>FR Auto Refresh</h1>
+  <p>Reloads this tab so new Free Republic comments appear without pressing F5.</p>
+
+  <label for="seconds">Reload every (seconds)</label>
+  <input id="seconds" type="number" min="5" max="3600" step="1" value="30" />
+
+  <div class="presets">
+    <button data-sec="10">10s</button>
+    <button data-sec="15">15s</button>
+    <button data-sec="30">30s</button>
+    <button data-sec="60">60s</button>
+  </div>
+
+  <div class="actions">
+    <button id="enable">Enable</button>
+    <button id="disable">Disable</button>
+  </div>
+
+  <div id="status">Loading…</div>
+  <script src="popup.js"></script>
+</body>
+</html>
+

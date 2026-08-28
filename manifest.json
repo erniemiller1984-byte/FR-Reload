@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "FR Auto Refresh",
+  "version": "1.0.0",
+  "description": "Reload Free Republic (or any page) at an interval you choose.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": [
+    "*://freerepublic.com/*",
+    "*://*.freerepublic.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FR Auto Refresh"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://freerepublic.com/*",
+        "*://*.freerepublic.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
+
